@@ -1,0 +1,53 @@
+﻿<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>My Kubernetes Project</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="container">
+    <nav class="nav">
+      <div class="logo">K8s Static Site</div>
+      <a class="btn" href="https://kubernetes.io/docs/home/">Learn Kubernetes</a>
+    </nav>
+  </header>
+
+  <main class="container">
+    <section class="hero card">
+      <h1>My Kubernetes Project</h1>
+      <p>A static website served by Nginx in Docker, deployed on Kubernetes, and exposed via Ingress/ngrok.</p>
+      <div class="actions">
+        <a class="btn primary" href="#whats-inside">See what’s inside</a>
+      </div>
+    </section>
+
+    <section id="whats-inside" class="grid">
+      <div class="card">
+        <h2>What’s inside?</h2>
+        <ul class="list">
+          <li><strong>Dockerfile</strong> → <code>nginx:alpine</code> serving <code>/usr/share/nginx/html</code></li>
+          <li><strong>Deployment</strong> → 2 replicas (HA)</li>
+          <li><strong>Service</strong> → ClusterIP on port 80</li>
+          <li><strong>Ingress / Tunnel</strong> → Host routing via Ingress or ngrok</li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <h2>Status</h2>
+        <p>This site is running in <strong>minikube</strong> and published using <strong>ngrok</strong>.</p>
+        <div class="pill ok">Healthy</div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="container footer">
+    © <span id="year"></span> My K8s Static Site
+  </footer>
+
+  <script>
+    document.getElementById('year').textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
